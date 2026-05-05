@@ -3,54 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms of Service | OnePass</title>
+    <title>Terms & Conditions - OnePass</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
-    <div class="bg-glow"></div>
-    
-    <nav>
-        <div class="logo">One<span>Pass</span></div>
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="privacy.html">Privacy</a></li>
-        </ul>
-    </nav>
+<body class="legal-page">
+    <header class="main-header">
+        <div class="container">
+            <div class="brand">
+                <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px;">
+                    <img src="logo.png" alt="OnePass Logo">
+                    <span>OnePass</span>
+                </a>
+            </div>
+        </div>
+    </header>
 
-    <main class="content-page">
-        <h1>Terms of Service</h1>
-        <p>Last updated: May 02, 2026</p>
+    <main class="legal-content">
+        <div class="container">
+            <h1>Terms & Conditions</h1>
+            <p class="last-updated">Last Updated: May 03, 2026</p>
 
-        <section>
-            <h2>1. Agreement to Terms</h2>
-            <p>By using the OnePass application, you agree to be bound by these Terms of Service. If you do not agree, please do not use the app.</p>
-        </section>
+            <section>
+                <h2>1. Acceptance of Terms</h2>
+                <p>By downloading and using the OnePass application, you agree to be bound by these Terms and Conditions. If you do not agree, please uninstall the application immediately.</p>
+            </section>
 
-        <section>
-            <h2>2. User Responsibility</h2>
-            <p><strong>Master Password:</strong> OnePass is a zero-knowledge app. We do not store your Master Password. If you lose your Master Password, we <strong>cannot</strong> recover your data. It is your sole responsibility to remember your Master Password.</p>
-            <p><strong>Data Security:</strong> You are responsible for maintaining the security of your device and your Google account used for backups.</p>
-        </section>
+            <section>
+                <h2>2. User Responsibility</h2>
+                <p>OnePass is a self-custodial password manager. You are solely responsible for:</p>
+                <ul>
+                    <li>Remembering your Master Password. (We cannot reset it for you).</li>
+                    <li>Maintaining the security of your device.</li>
+                    <li>Managing your own backups via Google Drive or local export.</li>
+                </ul>
+            </section>
 
-        <section>
-            <h2>3. License</h2>
-            <p>We grant you a personal, non-exclusive, non-transferable license to use OnePass for personal, non-commercial purposes on your mobile device.</p>
-        </section>
+            <section>
+                <h2>3. Security Disclaimer</h2>
+                <p>While we use industry-standard AES-256 encryption, no software is 100% impenetrable. OnePass is provided "as is" without any express or implied warranties. We are not liable for any data loss or unauthorized access resulting from user negligence, device compromise, or unknown software vulnerabilities.</p>
+            </section>
 
-        <section>
-            <h2>4. Limitation of Liability</h2>
-            <p>OnePass is provided "as is" without any warranties. In no event shall we be liable for any data loss, security breaches resulting from user negligence, or any indirect damages arising from the use of the app.</p>
-        </section>
+            <section>
+                <h2>4. Intellectual Property</h2>
+                <p>All software, designs, and logos associated with OnePass are the property of OnePass Development Team and are protected by copyright laws.</p>
+            </section>
 
-        <section>
-            <h2>5. Changes to Terms</h2>
-            <p>We reserve the right to modify these terms at any time. Your continued use of the app after changes are posted constitutes acceptance of the new terms.</p>
-        </section>
+            <section>
+                <h2>5. Limitation of Liability</h2>
+                <p>In no event shall OnePass or its developers be liable for any indirect, incidental, special, or consequential damages arising out of or in connection with your use of the application.</p>
+            </section>
+        </div>
     </main>
 
-    <footer>
-        <p class="copyright">&copy; 2026 OnePass Security. All rights reserved.</p>
+    <footer class="main-footer">
+        <div class="container">
+            <p class="copyright">&copy; 2026 OnePass. All rights reserved.</p>
+        </div>
     </footer>
 </body>
 </html>

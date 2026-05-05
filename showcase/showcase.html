@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OnePass - Pixel Showcase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FFB4AC;
+            --bg-dark: #0f0f0f;
+            --sidebar-bg: rgba(26, 17, 16, 0.98);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background: var(--bg-dark);
+            height: 100vh;
+            display: flex;
+            overflow: hidden; /* Requirement 1: No scrolling at all */
+            color: #fff;
+        }
+
+        /* Sidebar - Glassmorphism style */
+        .sidebar {
+            width: 300px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 24px;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .brand { 
+            display: flex; 
+            align-items: center; 
+            gap: 16px; 
+            margin-bottom: 40px; 
+            text-decoration: none;
+            color: #fff;
+        }
+        .brand-icon { width: 44px; height: 44px; color: var(--primary); }
+        .brand-icon svg { width: 100%; height: 100%; shape-rendering: geometricPrecision; }
+        .brand span { font-size: 26px; font-weight: 700; }
+
+        .nav-links { list-style: none; flex: 1; }
+        .nav-links li {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin-bottom: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links li.active { 
+            background: var(--primary); 
+            color: #561E1A; 
+            font-weight: 700;
+        }
+        
+        .nav-links li:hover:not(.active) { background: rgba(255, 255, 255, 0.05); }
+
+        /* Main Viewport */
+        .main-stage {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center; /* Requirement 1: Center phone */
+            padding: 40px;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0f0f0f 100%);
+            position: relative;
+        }
+
+        /* Frame container */
+        .frame-host {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #device-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* Subtle Fade transition */
+        .fade-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-dark);
+            z-index: 50;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .fade-overlay.active { opacity: 1; }
+
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <a href="../index.html" class="brand">
+            <div class="brand-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M15,4H9C6.24,4 4,6.24 4,9V15C4,17.76 6.24,20 9,20H15C17.76,20 20,17.76 20,15V9C20,6.24 17.76,4 15,4ZM17.26,14.26C17.26,15.92 15.92,17.26 14.26,17.26H9.74C8.08,17.26 6.74,15.92 6.74,14.26V9.74C6.74,8.08 8.08,6.74 9.74,6.74H14.25C15.91,6.74 17.25,8.08 17.25,9.74V14.26H17.26Z" opacity="0.4"/>
+                    <path d="M9.06,2.75V4H9C8.5,4 8.02,4.07 7.56,4.21V2.75C7.56,2.551 7.639,2.36 7.78,2.22C7.92,2.079 8.111,2 8.31,2C8.509,2 8.7,2.079 8.84,2.22C8.981,2.36 9.06,2.551 9.06,2.75V2.75ZM12.75,2.75V4H11.25V2.75C11.25,2.34 11.59,2 12,2C12.41,2 12.75,2.34 12.75,2.75ZM16.45,2.75V4.21C15.99,4.07 15.5,4 15,4H14.95V2.75C14.95,2.34 15.29,2 15.7,2C16.11,2 16.45,2.34 16.45,2.75ZM22,8.3C22,8.72 21.67,9.05 21.25,9.05H20V9C20,8.5 19.93,8.01 19.79,7.55H21.25C21.67,7.55 22,7.89 22,8.3ZM22,12C22,12.41 21.67,12.75 21.25,12.75H20V11.25H21.25C21.67,11.25 22,11.58 22,12ZM22,15.7C22,16.11 21.67,16.45 21.25,16.45H19.79C19.93,15.99 20,15.5 20,15V14.95H21.25C21.67,14.95 22,15.28 22,15.7ZM16.45,19.79V21.25C16.45,21.66 16.11,22 15.7,22C15.29,22 14.95,21.66 14.95,21.25V20H15C15.5,20 15.99,19.93 16.45,19.79ZM12.76,20V21.25C12.76,21.449 12.681,21.64 12.54,21.78C12.4,21.921 12.209,22 12.01,22C11.811,22 11.62,21.921 11.48,21.78C11.339,21.64 11.26,21.449 11.26,21.25V20H12.76ZM9.06,20V21.25C9.06,21.449 8.981,21.64 8.84,21.78C8.7,21.921 8.509,22 8.31,22C8.111,22 7.92,21.921 7.78,21.78C7.639,21.64 7.56,21.449 7.56,21.25V19.79C8.02,19.93 8.5,20 9,20H9.06ZM4.21,7.55C4.07,8.01 4,8.5 4,9V9.05H2.75C2.551,9.05 2.36,8.971 2.22,8.83C2.079,8.69 2,8.499 2,8.3C2,8.101 2.079,7.91 2.22,7.77C2.36,7.629 2.551,7.55 2.75,7.55H4.21V7.55ZM4,11.25V12.75H2.75C2.551,12.75 2.36,12.671 2.22,12.53C2.079,12.39 2,12.199 2,12C2,11.801 2.079,11.61 2.22,11.47C2.36,11.329 2.551,11.25 2.75,11.25H4ZM4.21,16.45H2.75C2.551,16.45 2.36,16.371 2.22,16.23C2.079,16.09 2,15.899 2,15.7C2,15.501 2.079,15.31 2.22,15.17C2.36,15.029 2.551,14.95 2.75,14.95H4V15C4,15.5 4.07,15.99 4.21,16.45ZM14.26,6.738H9.74C8.08,6.738 6.74,8.078 6.74,9.738V14.248C6.74,15.908 8.08,17.248 9.74,17.248H14.25C15.91,17.248 17.25,15.908 17.25,14.248V9.738C17.26,8.088 15.91,6.738 14.26,6.738ZM13.59,13.038L12.65,14.678C12.51,14.918 12.26,15.058 12,15.058C11.87,15.056 11.742,15.021 11.629,14.955C11.516,14.889 11.423,14.795 11.357,14.682C11.292,14.57 11.257,14.442 11.255,14.311C11.254,14.181 11.287,14.052 11.35,13.938L12.03,12.758H11.44C10.96,12.758 10.57,12.548 10.36,12.188C10.15,11.828 10.17,11.378 10.4,10.968L11.34,9.328C11.55,8.968 12.01,8.848 12.36,9.048C12.72,9.258 12.84,9.718 12.64,10.068L11.96,11.248H12.55C13.03,11.248 13.42,11.458 13.63,11.818C13.85,12.178 13.83,12.618 13.59,13.038Z"/>
+                </svg>
+            </div>
+            <span>OnePass</span>
+        </a>
+        <ul class="nav-links">
+            <li class="active" data-screen="splash.html"><i class="fas fa-bolt"></i> Splash</li>
+            <li data-screen="login.html"><i class="fas fa-sign-in-alt"></i> Login</li>
+            <li data-screen="home.html"><i class="fas fa-home"></i> Home</li>
+            <li data-screen="detail.html"><i class="fas fa-info-circle"></i> Details</li>
+        </ul>
+    </nav>
+
+    <main class="main-stage">
+        <div class="fade-overlay" id="overlay"></div>
+        <div class="frame-host">
+            <!-- Requirement 2: Iframe fills container -->
+            <iframe id="device-frame" src="frame.html"></iframe>
+        </div>
+    </main>
+
+    <script>
+        const navLinks = document.querySelectorAll('.nav-links li');
+        const deviceIframe = document.getElementById('device-frame');
+        const overlay = document.getElementById('overlay');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (link.classList.contains('active')) return;
+
+                // Requirement 6: Smooth transitions (no flicker)
+                overlay.classList.add('active');
+
+                setTimeout(() => {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+
+                    const screen = link.getAttribute('data-screen');
+                    try {
+                        const innerFrame = deviceIframe.contentWindow.document.getElementById('inner-frame');
+                        innerFrame.src = 'screens/' + screen;
+                    } catch (e) { console.error(e); }
+
+                    setTimeout(() => {
+                        overlay.classList.remove('active');
+                    }, 200);
+                }, 300);
+            });
+        });
+
+        // Communication from inner app
+        window.addEventListener('message', (event) => {
+            const screenMap = { 'detail': 'detail.html', 'home': 'home.html', 'settings': 'settings.html' };
+            if (screenMap[event.data]) {
+                const target = document.querySelector(`[data-screen="${screenMap[event.data]}"]`);
+                if (target) target.click();
+            }
+        });
+
+        // Auto transition from Splash
+        setTimeout(() => {
+            if (document.querySelector('.nav-links li.active').dataset.screen === 'splash.html') {
+                document.querySelector('[data-screen="login.html"]').click();
+            }
+        }, 4000);
+    </script>
+</body>
+</html>

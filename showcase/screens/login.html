@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* ROOT */
+        .app-root {
+            width: 100%;
+            height: 100%;
+            background: #1A1110;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* 🔥 KEY FIX */
+            padding: 32px 20px;
+        }
+
+        /* TOP SECTION */
+        .top {
+            text-align: center;
+        }
+
+        /* LOGO */
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 16px;
+            color: #FFB4AC;
+        }
+
+        .logo svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            shape-rendering: geometricPrecision;
+        }
+
+        /* TEXT */
+        .title {
+            color: #F1DEDC;
+            font-size: 22px;
+            font-weight: 500;
+        }
+
+        .subtitle {
+            color: #D8C2BF;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        /* FORM */
+        .form {
+            width: 100%;
+        }
+
+        /* INPUT */
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            border: 1px solid #534341;
+            background: transparent;
+            color: #F1DEDC;
+            font-size: 14px;
+        }
+
+        /* BUTTON */
+        button {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            background: #FFB4AC;
+            color: #561E1A;
+            font-weight: 500;
+            margin-top: 8px;
+        }
+
+        /* BOTTOM (OPTIONAL spacing / footer feel) */
+        .bottom {
+            height: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-root">
+
+    <!-- TOP -->
+    <div class="top">
+
+        <div class="logo">
+            <!-- 🔥 SAME EXACT SVG (DO NOT CHANGE) -->
+            <svg viewBox="0 0 24 24">
+                <path d="M15,4H9C6.24,4 4,6.24 4,9V15C4,17.76 6.24,20 9,20H15C17.76,20 20,17.76 20,15V9C20,6.24 17.76,4 15,4Z" fill="currentColor" opacity="0.4"/>
+                <path d="M9.06,2.75V4H9C8.5,4 8.02,4.07 7.56,4.21V2.75C7.56,2.551 7.639,2.36 7.78,2.22C7.92,2.079 8.111,2 8.31,2Z" fill="currentColor"/>
+            </svg>
+        </div>
+
+        <div class="title">Welcome Back</div>
+        <div class="subtitle">Sign in to continue</div>
+
+    </div>
+
+    <!-- FORM -->
+    <div class="form">
+        <input placeholder="Username">
+        <input type="password" placeholder="Password">
+        <button>Sign In</button>
+    </div>
+
+    <!-- BOTTOM SPACE -->
+    <div class="bottom"></div>
+
+</div>
+
+</body>
+</html>

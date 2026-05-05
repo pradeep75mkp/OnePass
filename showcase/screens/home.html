@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../style/base.css">
+    <style>
+        :root {
+            --primary: #FFB4AC;
+            --on-primary: #561E1A;
+            --surface: #1A1110;
+            --surface-container: #271D1C;
+            --surface-container-high: #322826;
+            --on-surface: #F1DEDC;
+            --on-surface-variant: #D8C2BF;
+            --outline-variant: #534341;
+        }
+
+        body {
+            background: var(--surface);
+            color: var(--on-surface);
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .app-root {
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 24px 16px 12px;
+            background: var(--surface);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .count-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .search-bar {
+            height: 56px;
+            background: var(--surface-container-high);
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            gap: 12px;
+        }
+
+        .search-bar svg { width: 24px; height: 24px; fill: var(--on-surface-variant); }
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: var(--on-surface);
+            font-size: 16px;
+            width: 100%;
+        }
+        .search-bar input:focus { outline: none; }
+
+        .content {
+            padding: 8px 12px 100px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .card {
+            background: var(--surface-container);
+            border-radius: 20px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .item-top { padding: 16px; cursor: pointer; }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .card-title { font-size: 17px; font-weight: 500; color: var(--on-surface); }
+        .card-date { font-size: 11px; color: var(--on-surface-variant); }
+
+        .pass-box {
+            background: var(--surface-container-high);
+            border-radius: 10px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            justify-content: space-between;
+        }
+
+        .pass-dots { font-family: monospace; letter-spacing: 2px; font-size: 18px; color: var(--on-surface); }
+        .pass-box svg { width: 20px; height: 20px; fill: var(--primary); }
+
+        .action-bar {
+            height: 0;
+            background: rgba(255,255,255,0.03);
+            border-top: 1px solid var(--outline-variant);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            overflow: hidden;
+            transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card.expanded .action-bar { height: 60px; }
+
+        .action-icon { padding: 12px; cursor: pointer; }
+        .action-icon svg { width: 22px; height: 22px; fill: var(--on-surface-variant); }
+
+        .fab {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 64px;
+            height: 64px;
+            background: var(--primary-container);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            cursor: pointer;
+        }
+        .fab svg { width: 28px; height: 28px; fill: var(--on-primary-container); }
+    </style>
+</head>
+<body>
+    <div class="app-root">
+        <header>
+            <div class="count-title">5 credentials saved</div>
+            <div class="search-bar">
+                <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                <input type="text" placeholder="search Title">
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="card" id="card-1">
+                <div class="item-top" onclick="toggleCard('card-1')">
+                    <div class="card-header">
+                        <span class="card-title">Google Account</span>
+                        <span class="card-date">May 02, 2026</span>
+                    </div>
+                    <div class="pass-box">
+                        <span class="pass-dots" id="pass-1">••••••••••••</span>
+                        <svg viewBox="0 0 24 24" onclick="togglePass(event, 'pass-1', 'G0ogle@Secure')"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                    </div>
+                </div>
+                <div class="action-bar">
+                    <div class="action-icon"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg></div>
+                    <div class="action-icon"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></div>
+                    <div class="action-icon"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></div>
+                    <div class="action-icon"><svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></div>
+                    <div class="action-icon" onclick="window.parent.postMessage('detail', '*')"><svg viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="fab">
+            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        </div>
+    </div>
+
+    <script>
+        function toggleCard(id) {
+            const card = document.getElementById(id);
+            card.classList.toggle('expanded');
+        }
+
+        function togglePass(event, id, realPass) {
+            event.stopPropagation();
+            const span = document.getElementById(id);
+            if (span.innerText.includes('•')) {
+                span.innerText = realPass;
+            } else {
+                span.innerText = '•'.repeat(realPass.length);
+            }
+        }
+    </script>
+</body>
+</html>

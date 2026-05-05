@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../style/base.css">
+    <style>
+        :root {
+            --primary: #FFB4AC;
+            --on-primary: #561E1A;
+            --primary-container: #73332E;
+            --on-primary-container: #FFDAD5;
+            --surface: #1A1110;
+            --surface-container: #271D1C;
+            --surface-container-high: #322826;
+            --on-surface: #F1DEDC;
+            --on-surface-variant: #D8C2BF;
+        }
+
+        body {
+            background: var(--surface);
+            color: var(--on-surface);
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .app-root {
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+        }
+
+        header {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        header h2 { font-size: 20px; font-weight: 500; }
+        header svg { width: 24px; height: 24px; fill: var(--on-surface); cursor: pointer; }
+
+        .detail-card {
+            background: var(--surface-container);
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .field { margin-bottom: 20px; }
+        .label { font-size: 12px; color: var(--primary); font-weight: 500; margin-bottom: 8px; }
+        .text-content { font-size: 18px; color: var(--on-surface); line-height: 1.4; }
+
+        .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .copy-btn {
+            width: 44px; height: 44px; border-radius: 50%;
+            background: var(--surface-container-high);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+        }
+        .copy-btn svg { width: 20px; height: 20px; fill: var(--on-surface-variant); }
+
+        .history-section { margin-top: 16px; }
+        .history-section h4 { color: var(--primary); margin-bottom: 12px; font-size: 14px; }
+        .history-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 16px 0; border-bottom: 1px solid var(--surface-container-high);
+        }
+        .history-item span { font-size: 16px; font-family: monospace; }
+        .history-item small { color: var(--on-surface-variant); }
+
+        .fab {
+            position: fixed; bottom: 24px; right: 24px;
+            width: 64px; height: 64px; background: var(--primary-container);
+            border-radius: 20px; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5); cursor: pointer;
+        }
+        .fab svg { width: 28px; height: 28px; fill: var(--on-primary-container); }
+    </style>
+</head>
+<body>
+    <div class="app-root">
+        <header>
+            <svg viewBox="0 0 24 24" onclick="window.parent.postMessage('home', '*')"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+            <h2>Credential Details</h2>
+        </header>
+
+        <div class="detail-card">
+            <div class="field">
+                <div class="label">Title</div>
+                <div class="text-content">Google Account</div>
+            </div>
+            
+            <div class="field row">
+                <div style="flex: 1;">
+                    <div class="label">Login ID</div>
+                    <div class="text-content">pradeep.dev@gmail.com</div>
+                </div>
+                <div class="copy-btn">
+                    <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                </div>
+            </div>
+
+            <div class="field row">
+                <div style="flex: 1;">
+                    <div class="label">Current Password</div>
+                    <div class="text-content" style="font-family: monospace;">G0ogle@Secure123</div>
+                </div>
+                <div class="copy-btn">
+                    <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="label">Description</div>
+                <div class="text-content" style="font-size: 14px; opacity: 0.8;">Primary account for development and deployments.</div>
+            </div>
+        </div>
+
+        <div class="history-section">
+            <h4>Password History</h4>
+            <div class="history-item">
+                <span>P@ssword2025</span>
+                <small>3 months ago</small>
+            </div>
+        </div>
+
+        <div class="fab">
+            <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+        </div>
+    </div>
+</body>
+</html>

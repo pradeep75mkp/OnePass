@@ -3,68 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy | OnePass</title>
+    <title>Privacy Policy - OnePass</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
-    <div class="bg-glow"></div>
-    
-    <nav>
-        <div class="logo">One<span>Pass</span></div>
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="terms.html">Terms</a></li>
-        </ul>
-    </nav>
+<body class="legal-page">
+    <header class="main-header">
+        <div class="container">
+            <div class="brand">
+                <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px;">
+                    <img src="logo.png" alt="OnePass Logo">
+                    <span>OnePass</span>
+                </a>
+            </div>
+        </div>
+    </header>
 
-    <main class="content-page">
-        <h1>Privacy Policy</h1>
-        <p>Last updated: May 02, 2026</p>
+    <main class="legal-content">
+        <div class="container">
+            <h1>Privacy Policy</h1>
+            <p class="last-updated">Last Updated: May 03, 2026</p>
 
-        <section>
-            <h2>Our Commitment to Privacy</h2>
-            <p>Your privacy is our absolute priority. OnePass is designed as a <strong>Zero-Knowledge</strong> application. This means we do not have access to your data, your master password, or your activity.</p>
-        </section>
+            <section>
+                <h2>Our Commitment</h2>
+                <p>Your privacy is our absolute priority. OnePass is designed as a "Zero Knowledge" application, meaning we have no access to your data, your master password, or your encryption keys.</p>
+            </section>
 
-        <section>
-            <h2>1. Data Collection</h2>
-            <p><strong>Personal Data:</strong> We do not collect personal information such as your name, phone number, or address. We do not track your location or your usage habits.</p>
-            <p><strong>App Data:</strong> All credentials (passwords, login IDs, titles) are encrypted locally on your device using military-grade AES-256 encryption. This data remains on your device at all times unless you explicitly enable cloud backup.</p>
-        </section>
+            <section>
+                <h2>Data Encryption</h2>
+                <p>All your passwords and credentials are encrypted locally on your device using <strong>AES-256 military-grade encryption</strong>. This process happens entirely on your hardware. We never transmit your unencrypted data over the network.</p>
+            </section>
 
-        <section>
-            <h2>2. Cloud Backup (Google Drive)</h2>
-            <p>If you choose to enable Google Drive Backup:</p>
-            <ul>
-                <li>Your data is stored in a <strong>hidden, app-specific folder</strong> on your Google Drive.</li>
-                <li>This folder is inaccessible to other apps and is not visible in the standard Google Drive UI.</li>
-                <li>The data uploaded is already encrypted with your Master Password. We never have access to your Google account or your files.</li>
-            </ul>
-        </section>
+            <section>
+                <h2>Google Drive Backups</h2>
+                <p>If you enable Google Drive backups, your encrypted database is stored in a hidden, app-specific folder on your personal Google Drive. OnePass only has access to this specific folder and cannot see any other files on your Drive. Only you, with your master password, can decrypt this data.</p>
+            </section>
 
-        <section>
-            <h2>3. Third-Party Services</h2>
-            <p>We use the following third-party services to provide app functionality:</p>
-            <ul>
-                <li><strong>Google Play Services:</strong> For authentication and Drive API integration.</li>
-                <li><strong>Biometric Prompt API:</strong> For secure fingerprint/face unlock. We do not store your biometric data; the OS handles authentication securely.</li>
-            </ul>
-        </section>
+            <section>
+                <h2>No Tracking or Analytics</h2>
+                <p>We do not use any tracking pixels, analytics SDKs, or advertising identifiers. We do not collect, sell, or share any personal information about your usage of the app.</p>
+            </section>
 
-        <section>
-            <h2>4. Your Rights</h2>
-            <p>Since we do not store your data on our servers, you have total control over it. You can delete all your data at any time using the "Delete Account & Data" option in SuperSafe Mode, which permanently erases both local and cloud backups.</p>
-        </section>
+            <section>
+                <h2>Information We Collect</h2>
+                <p>We collect <strong>zero</strong> personal information. The app does not require account creation on our servers. Your identity is tied only to your local device and your own Google account for backup purposes.</p>
+            </section>
 
-        <section>
-            <h2>5. Contact Us</h2>
-            <p>If you have any questions about this Privacy Policy, please contact us at <a href="mailto:support@yourdomain.com">support@yourdomain.com</a>.</p>
-        </section>
+            <section>
+                <h2>Contact Us</h2>
+                <p>If you have any questions about this Privacy Policy, you can contact us at support@onepass.example.com</p>
+            </section>
+        </div>
     </main>
 
-    <footer>
-        <p class="copyright">&copy; 2026 OnePass Security. All rights reserved.</p>
+    <footer class="main-footer">
+        <div class="container">
+            <p class="copyright">&copy; 2026 OnePass. All rights reserved.</p>
+        </div>
     </footer>
 </body>
 </html>
