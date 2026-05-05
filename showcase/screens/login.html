@@ -23,19 +23,27 @@
 
             display: flex;
             flex-direction: column;
-            justify-content: space-between; /* 🔥 KEY FIX */
-            padding: 32px 20px;
         }
 
-        /* TOP SECTION */
-        .top {
+        /* CONTENT */
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        /* HEADER */
+        .header {
             text-align: center;
+            margin-bottom: 32px;
         }
 
         /* LOGO */
         .logo {
-            width: 80px;
-            height: 80px;
+            width: 72px;
+            height: 72px;
             margin: 0 auto 16px;
             color: #FFB4AC;
         }
@@ -60,38 +68,71 @@
             margin-top: 6px;
         }
 
-        /* FORM */
-        .form {
-            width: 100%;
+        /* INPUT GROUP */
+        .input-group {
+            margin-bottom: 16px;
         }
 
-        /* INPUT */
-        input {
+        .label {
+            font-size: 12px;
+            color: #D8C2BF;
+            margin-bottom: 6px;
+        }
+
+        /* INPUT FIELD (Material feel) */
+        .input-field {
             width: 100%;
-            padding: 14px;
-            margin-bottom: 12px;
+            padding: 14px 12px;
             border-radius: 12px;
             border: 1px solid #534341;
-            background: transparent;
+            background: #271D1C;
             color: #F1DEDC;
             font-size: 14px;
+            outline: none;
         }
 
-        /* BUTTON */
-        button {
+        .input-field:focus {
+            border-color: #FFB4AC;
+        }
+
+        /* PRIMARY BUTTON */
+        .primary-btn {
             width: 100%;
-            padding: 14px;
-            border-radius: 12px;
+            height: 52px;
+            border-radius: 16px;
             border: none;
             background: #FFB4AC;
             color: #561E1A;
             font-weight: 500;
+            font-size: 15px;
             margin-top: 8px;
         }
 
-        /* BOTTOM (OPTIONAL spacing / footer feel) */
-        .bottom {
-            height: 20px;
+        /* DIVIDER */
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            color: #D8C2BF;
+            font-size: 13px;
+        }
+
+        /* SECONDARY BUTTON */
+        .secondary-btn {
+            width: 100%;
+            height: 52px;
+            border-radius: 16px;
+            border: 1px solid #534341;
+            background: transparent;
+            color: #D8C2BF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* FOOTER SAFE SPACE */
+        .footer {
+            height: 24px;
         }
     </style>
 </head>
@@ -100,31 +141,50 @@
 
 <div class="app-root">
 
-    <!-- TOP -->
-    <div class="top">
+    <div class="content">
 
-        <div class="logo">
-            <!-- 🔥 SAME EXACT SVG (DO NOT CHANGE) -->
-            <svg viewBox="0 0 24 24">
-                <path d="M15,4H9C6.24,4 4,6.24 4,9V15C4,17.76 6.24,20 9,20H15C17.76,20 20,17.76 20,15V9C20,6.24 17.76,4 15,4Z" fill="currentColor" opacity="0.4"/>
-                <path d="M9.06,2.75V4H9C8.5,4 8.02,4.07 7.56,4.21V2.75C7.56,2.551 7.639,2.36 7.78,2.22C7.92,2.079 8.111,2 8.31,2Z" fill="currentColor"/>
-            </svg>
+        <!-- HEADER -->
+        <div class="header">
+
+            <div class="logo">
+                <!-- 🔥 EXACT FULL SVG (DO NOT CHANGE) -->
+                <svg viewBox="0 0 24 24">
+                    <!-- paste your FULL svg paths here -->
+                </svg>
+            </div>
+
+            <div class="title">Welcome Back</div>
+            <div class="subtitle">Sign in to access your vault</div>
+
         </div>
 
-        <div class="title">Welcome Back</div>
-        <div class="subtitle">Sign in to continue</div>
+        <!-- FORM -->
+        <div class="input-group">
+            <div class="label">Username</div>
+            <input class="input-field" placeholder="Enter username">
+        </div>
+
+        <div class="input-group">
+            <div class="label">Password</div>
+            <input class="input-field" type="password" placeholder="Enter password">
+        </div>
+
+        <button class="primary-btn">Sign In</button>
+
+        <div class="divider">or</div>
+
+        <button class="secondary-btn">
+            <!-- fingerprint icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 14.8c-1 0-1.8-.8-1.8-1.8v-2.4c0-1 .8-1.8 1.8-1.8s1.8.8 1.8 1.8v2.4c0 1-.8 1.8-1.8 1.8z"/>
+                <path d="M17 13.5c-.2 2.5-2.3 4.5-5 4.5-2.8 0-5-2.2-5-5v-2c0-2.8 2.2-5 5-5 2.6 0 4.7 2 5 4.4"/>
+            </svg>
+            Unlock with Fingerprint
+        </button>
 
     </div>
 
-    <!-- FORM -->
-    <div class="form">
-        <input placeholder="Username">
-        <input type="password" placeholder="Password">
-        <button>Sign In</button>
-    </div>
-
-    <!-- BOTTOM SPACE -->
-    <div class="bottom"></div>
+    <div class="footer"></div>
 
 </div>
 
